@@ -1,1 +1,1 @@
-export const APP_UPDATED = '2026-11-07';
+export const APP_UPDATED = '2026-12-02';

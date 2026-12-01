@@ -11,7 +11,7 @@ import { isValidDateStr, toDateStr } from './dates.js';
 import { MAX_JARS, isSurplus } from './jars.js';
 
 export const BACKUP_FORMAT = 'gagyebuja-backup';
-export const APP_VERSION = '0.1.0';
+export const APP_VERSION = '1.1.0';
 export const TEMP_KEY = 'import-undo';
 export const TEMP_DAYS = 7;          // 되돌리기용 임시 보관 기간
 export const MAX_FILE_BYTES = 30 * 1024 * 1024;

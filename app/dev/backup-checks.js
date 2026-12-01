@@ -33,7 +33,7 @@ export async function runChecks() {
 
     const backup = await buildBackup(a, new Date(2026, 9, 25, 20, 30, 5));
     check('파일 이름에 날짜가 들어간다', backupFileName(new Date(2026, 9, 25)) === 'gagyebuja-backup-2026-10-25.json');
-    check('형식·버전 표시가 있다', backup.format === 'gagyebuja-backup' && backup.schemaVersion === 1 && backup.appVersion === '0.1.0');
+    check('형식·버전 표시가 있다', backup.format === 'gagyebuja-backup' && backup.schemaVersion === 1 && backup.appVersion === '1.1.0');
     check('만든 시각에 시간대가 붙는다', /^2026-10-25T20:30:05[+-]\d\d:\d\d$/.test(backup.exportedAt), backup.exportedAt);
     check('기록·분류·저금통·설정이 들어 있다',
       backup.data.transactions.length === 4 && backup.data.categories.length === 19 && backup.data.jars.length === 1 &&
