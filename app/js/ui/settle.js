@@ -5,6 +5,7 @@
 import { el } from './dom.js';
 import { foldBox } from './fold.js';
 import { formatWon, formatDateKo } from './format.js';
+import { familyTag } from './familyTag.js';
 import { dbGetAll } from '../storage/db.js';
 import { todayStr, periodKeyOf, periodRange, shiftPeriodKey } from '../storage/dates.js';
 import { listTransactionsByPeriod } from '../storage/transactions.js';
@@ -126,7 +127,7 @@ function kindDetail(list, kind, key, nameOf) {
         return el('a', { class: 'item', href: '#/edit/' + r.id + '/kind-' + kind + '-' + key },
           el('div', { class: 'item-main' },
             el('div', { class: 'item-line' },
-              el('p', { class: 'item-title' }, title),
+              el('p', { class: 'item-title' }, familyTag(r), title),
               el('p', { class: 'item-amount' }, formatWon(r.amount))),
             el('p', { class: 'meta' }, formatDateKo(r.date)),
             sub ? el('p', { class: 'meta' }, sub) : null));
@@ -1072,9 +1073,9 @@ export async function kindListView(ctx, path, params) {
     };
     const items = list.map((r) => {
       const title = r.reserveDeposit ? '저금통' : (nameOf(r.categoryId) || '기타');
-      const tag = r.reserveDeposit
+      const tag = familyTag(r) || (r.reserveDeposit
         ? ['[', el('span', { style: 'color:#ffffff; background:#1b5e20; font-weight: 800; padding: 0 4px; border-radius: 3px;' }, '지출 적립'), '] ']
-        : null;
+        : null);
       const sub = [r.merchant, r.memo].filter(Boolean).join(' · ');
       return el('a', { class: 'item', href: '#/edit/' + r.id + '/kind-' + kind + '-' + key },
         el('div', { class: 'item-main' },

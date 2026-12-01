@@ -5,6 +5,7 @@ import { el } from './dom.js';
 import { foldRow } from './fold.js';
 import { PAY_LABEL } from '../analysis/month.js';
 import { formatWon, formatDateKo } from './format.js';
+import { familyTag } from './familyTag.js';
 import { dbGetAll } from '../storage/db.js';
 import { restoreWithJar } from '../storage/jarUse.js'; // JAR-LINK-ENTRY
 import { todayStr, periodKeyOf, periodRange, shiftPeriodKey } from '../storage/dates.js';
@@ -79,9 +80,9 @@ export async function historyView(ctx, path, params) {
       const sub = [r.merchant, r.memo].filter(Boolean).join(' · ');
       // 이름표는 두 글자에만 색 바탕을 깐다: [수입] 노랑, [지출] 빨강, [지출 적립] 초록. [ ]는 누르는 것이라 괄호 없이 색 표지만 둔다
       const tagKind = r.type === 'income' ? 'income' : r.type === 'transfer' ? null : (r.reserveDeposit ? 'deposit' : 'expense');
-      const tag = tagKind
+      const tag = familyTag(r) || (tagKind   // 받아 합친 기록은 "지출 아내"처럼 보라 이름표 (F4-1)
         ? [el('span', { style: TAG[tagKind][1] + ' font-weight: 800; padding: 0 4px; border-radius: 3px;' }, TAG[tagKind][0]), ' ']
-        : '';
+        : '');
       // 긴 이름표는 제목 줄에 넣지 않고 아래 줄에 따로 둔다: 제목 줄은 짧게 두어 금액이 글 가운데로 밀려 들어가지 않게 한다
       const note = (r.fromReserve ? (r.offPurpose ? '미리 떼어 둔 돈으로 씀 · 용도 밖' : '미리 떼어 둔 돈으로 씀')
         : r.reserveDeposit ? '미리 떼어 둔 돈' : '') + (r.statsOff ? ' · 통계 제외' : '');

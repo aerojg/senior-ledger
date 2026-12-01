@@ -25,7 +25,7 @@ function downloadFile(file) {
 }
 
 // "12월 1일" (올해가 아닌 해는 앞에 연도를 붙인다)
-function shortDate(dateStr) {
+export function shortDate(dateStr) {
   const [y, m, d] = dateStr.split('-').map(Number);
   const thisYear = Number(todayStr().slice(0, 4));
   return (y !== thisYear ? y + '년 ' : '') + m + '월 ' + d + '일';
@@ -151,7 +151,7 @@ export async function familySendView(ctx) {
       if (navigator.canShare && navigator.canShare({ files: [file] })) {
         try {
           await navigator.share({ files: [file], title: '가계부자 가족 기록' });
-          showStatus('보냈어요. 받는 분은 [더보기]의 [가족 기록 받아 합치기]에서 이 파일을 골라 주세요.');
+          showStatus('보냈어요. 받는 분은 [더보기]의 [가족과 기록 주고받기]에서 [가족 기록 받아 합치기]를 눌러 이 파일을 골라 주세요.');
         } catch (e) {
           if (e && e.name === 'AbortError') { showStatus('보내기를 그만두셨어요. 기록은 그대로예요.'); return; }
           console.warn('공유 창을 열지 못해 내려받기로 이어 가요:', e);
@@ -193,7 +193,7 @@ export async function familySendView(ctx) {
     el('div', { class: 'card' }, previewBox),
     memoBox,
     sendBtn,
-    el('a', { class: 'btn', href: '#/more' }, '더보기로'),
+    el('a', { class: 'btn', href: '#/family' }, '주고받기로'),
   );
   return box;
 }

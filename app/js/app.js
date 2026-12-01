@@ -11,7 +11,9 @@ import { settleView, kindListView, periodView, yearView, retireView, yearSettleV
 import { jarView, jarFormView, jarMoveView, jarEntryView, jarDetailView, jarUsedView, jarDeleteView } from './ui/jar.js';
 import { moreView } from './ui/more.js';
 import { backupView, backupImportView, backupMergeView, backupReplaceView, backupUndoView } from './ui/backup.js';
+import { familyHubView } from './ui/familyHub.js';
 import { familySendView } from './ui/familySend.js';
+import { familyReceiveView, familyPreviewView, familyDoneView } from './ui/familyReceive.js';
 import { settingsView } from './ui/settings.js';
 import { aboutView } from './ui/about.js';
 import { exitView } from './ui/exit.js';
@@ -61,7 +63,11 @@ const ROUTES = {
   '/categories': { tab: 'more', view: (c) => categoriesView(c) },
   '/settings': { tab: 'more', view: (c) => settingsView(c) },
   '/more':   { tab: 'more',   view: (c) => moreView(c) },
+  '/family':         { tab: 'more', view: (c) => familyHubView(c) },
   '/family/send':    { tab: 'more', view: (c) => familySendView(c) },
+  '/family/receive':         { tab: 'more', view: (c) => familyReceiveView(c) },
+  '/family/receive/preview': { tab: 'more', view: (c) => familyPreviewView(c) },
+  '/family/receive/done':    { tab: 'more', view: (c) => familyDoneView(c) },
   '/backup':         { tab: 'more', view: (c) => backupView(c) },
   '/backup/import':  { tab: 'more', view: (c) => backupImportView(c) },
   '/backup/merge':   { tab: 'more', view: (c) => backupMergeView(c) },
