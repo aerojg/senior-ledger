@@ -11,6 +11,7 @@ import { settleView, kindListView, periodView, yearView, retireView, yearSettleV
 import { jarView, jarFormView, jarMoveView, jarEntryView, jarDetailView, jarUsedView, jarDeleteView } from './ui/jar.js';
 import { moreView } from './ui/more.js';
 import { backupView, backupImportView, backupMergeView, backupReplaceView, backupUndoView } from './ui/backup.js';
+import { familySendView } from './ui/familySend.js';
 import { settingsView } from './ui/settings.js';
 import { aboutView } from './ui/about.js';
 import { exitView } from './ui/exit.js';
@@ -60,6 +61,7 @@ const ROUTES = {
   '/categories': { tab: 'more', view: (c) => categoriesView(c) },
   '/settings': { tab: 'more', view: (c) => settingsView(c) },
   '/more':   { tab: 'more',   view: (c) => moreView(c) },
+  '/family/send':    { tab: 'more', view: (c) => familySendView(c) },
   '/backup':         { tab: 'more', view: (c) => backupView(c) },
   '/backup/import':  { tab: 'more', view: (c) => backupImportView(c) },
   '/backup/merge':   { tab: 'more', view: (c) => backupMergeView(c) },
