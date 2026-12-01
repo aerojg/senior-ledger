@@ -226,7 +226,7 @@ export async function familyDoneView(ctx) {
     ...done.months.map((m) => el('div', { class: 'card' },
       el('p', { class: 'kicker' }, monthText(m.key) + ' 쓴 돈'),
       el('p', { class: 'row-value' }, formatWon(m.after) + '이 됐어요'))),
-    firstKey ? el('a', { class: 'btn', href: '#/history/' + firstKey }, monthText(firstKey) + ' 내역 보기') : null,
+    firstKey ? el('a', { class: 'btn', href: '#/history/' + firstKey, onclick: () => { ctx.familyBack = true; } }, monthText(firstKey) + ' 내역 보기') : null,
     count > 0 ? undoBtn : null, ask,
     el('a', { class: 'btn', href: '#/family/receive' }, '받아 합치기로'),
     el('a', { class: 'btn', href: '#/family' }, '주고받기로'),

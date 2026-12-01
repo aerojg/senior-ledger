@@ -175,6 +175,7 @@ export async function editView(ctx, path, params) {
 
   formBox.append(
     el('h1', {}, '기록 고치기'),
+    ...(rec.sharedFrom ? [el('p', { class: 'note' }, rec.sharedFrom + ' 님이 보낸 기록이에요. 내가 고치거나 지워도 ' + rec.sharedFrom + ' 님의 앱에는 영향이 없어요.')] : []),
     el('label', { for: 'amount', class: 'label' }, '금액 (원)'),
     amountField.input, amountField.reading,
     el('label', { for: 'date', class: 'label' }, '날짜'), dateInput,
